@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Computer Login Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-pane">
+            <div class="logo">
+                <i class="fas fa-cube"></i> LabPortal
+            </div>
+            <div class="login-content">
+                <h1 id="pc-name">Welcome back</h1>
+                <p class="subtitle">Please enter your details</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Student ID</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your Student ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="#" class="forgot-password">Forgot password</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Sign in</button>
+                </form>
+                
+                <div id="error-message" class="error-message"></div>
+            </div>
+        </div>
+        <div class="right-pane">
+            <div class="illustration-content">
+                <!-- Using a placeholder illustration that matches the vibe -->
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/login-3305943-2757111.png" alt="Login Illustration" class="illustration-img">
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
