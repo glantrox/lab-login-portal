@@ -80,7 +80,8 @@ label {
 }
 
 input[type="text"],
-input[type="password"] {
+input[type="password"],
+input[type="number"] {
     width: 100%;
     padding: 0.75rem 1rem;
     border: 1px solid #e0e0e0;
@@ -89,6 +90,16 @@ input[type="password"] {
     color: #333;
     transition: border-color 0.2s, box-shadow 0.2s;
     background-color: #fff;
+}
+
+/* Remove spinner buttons for number input */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
 }
 
 input:focus {

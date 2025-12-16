@@ -1,13 +1,34 @@
 // This file contains the JavaScript code for client-side functionality, such as form validation and handling login requests.
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Simulate getting PC Name (In a real app, this might come from the server or local config)
+    // Get PC Name from Server
     const pcNameElement = document.getElementById('pc-name');
+    
     if (pcNameElement) {
-        const roomNum = '724'; // Example Room
-        const pcNum = Math.floor(Math.random() * 40) + 1; // Random PC Number 1-40
-        const formattedPcNum = pcNum.toString().padStart(2, '0');
-        pcNameElement.textContent = `PC${formattedPcNum}-${roomNum}`;
+        fetch('/api/pc-info')
+            .then(response => response.json())
+            .then(data => {
+                // Clean up hostname if it has domain attached (e.g., pc01.lab.local -> pc01)
+                let displayName = data.pcName.split('.')[0];
+                
+                // If it's localhost/unknown, maybe give it a generic lab name format for demo
+                if (displayName === 'localhost' || displayName.includes('127.0.0.1')) {
+                     // Keep the demo look if running locally without real DNS
+                     // But technically we are using the "actual" machine name now
+                     // For better UX in this specific demo context, let's append the room number
+                     // if it looks like a raw hostname
+                     displayName = `${displayName}-724`; 
+                }
+                
+                pcNameElement.textContent = displayName;
+                
+                // Store for dashboard use
+                localStorage.setItem('currentPcName', displayName);
+            })
+            .catch(err => {
+                console.error('Failed to fetch PC info:', err);
+                pcNameElement.textContent = 'Lab-PC-Unknown';
+            });
     }
 
     const loginForm = document.getElementById('loginForm');
@@ -39,8 +60,25 @@ document.addEventListener('DOMContentLoaded', function() {
             if (response.ok) {
                 errorMessage.style.color = 'green';
                 errorMessage.textContent = 'Login Successful! Redirecting...';
-                // In a real app, you'd redirect or store the token
-                console.log('Token:', data.token);
+                
+                // Store the token
+                localStorage.setItem('token', data.token);
+
+                // Save Login History
+                const currentPcName = pcNameElement ? pcNameElement.textContent : 'Unknown PC';
+                const historyItem = {
+                    pc: currentPcName,
+                    timestamp: new Date().toLocaleString()
+                };
+                
+                const existingHistory = JSON.parse(localStorage.getItem('loginHistory') || '[]');
+                existingHistory.unshift(historyItem); // Add to beginning
+                localStorage.setItem('loginHistory', JSON.stringify(existingHistory));
+                
+                // Redirect to dashboard after a short delay
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
             } else {
                 errorMessage.style.color = 'red';
                 errorMessage.textContent = data.message || 'Login failed';
